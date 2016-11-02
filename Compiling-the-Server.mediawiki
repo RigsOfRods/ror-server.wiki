@@ -67,6 +67,9 @@ Note: When using scripts, you may need to execute the following command to avoid
 chown rorserver /usr/share/rorserver/scripts/storage
 </source>
 
+Note2:
+Note that right now you have to run dependencies/ctemplate/configure manually before compiling in order for it to work.
+
 === Running a Server Under Linux  ===
 Go to /etc/rorserver and look at the .cfg files. One file represents one server.
 
