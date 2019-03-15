@@ -4,7 +4,7 @@ This tutorial will guide you through the process of building a Rigs of Rods mult
 
 **Please read thoroughly and do not skip any steps.**
 
-The steps below only apply to the latest source, use a [pre-built package](/gameplay/multiplayer-server-setup/#downloads) instead if you want to host a server for older RoR versions.
+If you just want to run a server without any hassle, you can use a [pre-built package](/gameplay/multiplayer-server-setup/#downloads).
 
 # Windows
 
