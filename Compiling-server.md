@@ -77,7 +77,7 @@ Congratulations! You should now have a `rorserver.exe` inside of the `bin` direc
 
 ![compiled-bin](https://docs.rigsofrods.org/images/server-compiled-bin.png)
 
-You can now follow these steps on [running the server](/gameplay/multiplayer-server-setup/).
+You can now follow these steps on [running the server](https://docs.rigsofrods.org/gameplay/multiplayer-server-setup/).
 
 # Linux
 (requires a terminal and `sudo` access)
@@ -144,4 +144,4 @@ Your build should be successful:
 
 Congratulations! You should now have a `rorserver` binary inside the `/bin` directory.
 
-You can now follow these steps on [running the server](/gameplay/multiplayer-server-setup/).
+You can now follow these steps on [running the server](https://docs.rigsofrods.org/gameplay/multiplayer-server-setup/).
