@@ -6,6 +6,10 @@ This document describes server script API.
 
 * **UID** ~ User ID
 
+# Global properties
+
+`ServerScriptClass server` ~ see below.
+
 # Constants
 
 `const int TO_ALL` ~ for functions that receive an UID for sending something
@@ -42,3 +46,43 @@ This document describes server script API.
 * `FROM_MOTD`
 * `FROM_RULES`
 
+# Classes
+
+`ServerScriptClass` ~ main interface with the server, available as global variable `server`, see above.
+* `void Log(const string &in)`
+* `void say(const string &in, int uid, int type)`
+* `void kick(int kuid, const string &in)`
+* `void ban(int buid, const string &in)`
+* `bool unban(int buid)`
+* `int cmd(int uid, string cmd)`
+* `int getNumClients()`
+* `string getUserName(int uid)`
+* `void setUserName(int uid, const string &in)`
+* `string getUserAuth(int uid)`
+* `int getUserAuthRaw(int uid)`
+* `void setUserAuthRaw(int uid, int)`
+* `int getUserColourNum(int uid)`
+* `void setUserColourNum(int uid, int)`
+* `void broadcastUserInfo(int)`
+* `string getUserToken(int uid)`
+* `string getUserVersion(int uid)`
+* `string getUserIPAddress(int uid)`
+* `string getServerTerrain()`
+* `int getTime()`
+* `int getStartTime()`
+* `void setCallback(const string &in, const string &in, ?&in)`
+* `void deleteCallback(const string &in, const string &in, ?&in)`
+* `void throwException(const string &in)`
+* `string get_version()`
+* `string get_asVersion()`
+* `string get_protocolVersion()`
+* `uint get_maxClients()`
+* `string get_serverName()`
+* `string get_IPAddr()`
+* `uint get_listenPort()`
+* `int get_serverMode()`
+* `string get_owner()`
+* `string get_website()`
+* `string get_ircServ()`
+* `string get_voipServ()`
+* `int rangeRandomInt(int, int)`
