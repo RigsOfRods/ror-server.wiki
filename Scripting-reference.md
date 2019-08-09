@@ -54,12 +54,12 @@ This document describes server script API.
 * `void kick(int kuid, const string &in)`
 * `void ban(int buid, const string &in)`
 * `bool unban(int buid)`
-* `int cmd(int uid, string cmd)`
+* `int cmd(int uid, string cmd)` ~ Execute AngelScript code on the client, see `RoRnet::MSG2_GAME_CMD`
 * `int getNumClients()`
 * `string getUserName(int uid)`
 * `void setUserName(int uid, const string &in)`
-* `string getUserAuth(int uid)`
-* `int getUserAuthRaw(int uid)`
+* `string getUserAuth(int uid)` ~ Returns one of { 'admin', 'moderator', 'ranked', 'bot', 'none' }
+* `int getUserAuthRaw(int uid)` ~ Returns value of `authType` enum, see above.
 * `void setUserAuthRaw(int uid, int)`
 * `int getUserColourNum(int uid)`
 * `void setUserColourNum(int uid, int)`
@@ -70,9 +70,15 @@ This document describes server script API.
 * `string getServerTerrain()`
 * `int getTime()`
 * `int getStartTime()`
-* `void setCallback(const string &in, const string &in, ?&in)`
+* `void setCallback(const string &in func_role, const string &in func_name, ?&in func)` ~ Registers a callback function. The function prototype depends on the role argument:
+    * 'frameStep' ~ `void fn(float)`
+    * 'playerChat' ~ `int fn(int, const string &in)`
+    * 'gameCmd' ~ `void fn(int, const string &in)`
+    * 'playerAdded' ~ `void fn(int)`
+    * 'playerDeleted' ~ `void fn(int, int)`
+    * 'streamAdded' ~ `int fn(int, RoRnet::StreamRegister@)`
 * `void deleteCallback(const string &in, const string &in, ?&in)`
-* `void throwException(const string &in)`
+* `void throwException(const string &in)` ~ Raises an error in the scripting engine, see [asIScriptContext::SetException()](https://www.angelcode.com/angelscript/sdk/docs/manual/classas_i_script_context.html#a6f0f071215e0f7effc0b765043f01275)
 * `string get_version()`
 * `string get_asVersion()`
 * `string get_protocolVersion()`
