@@ -12,7 +12,7 @@ If you just want to run a server without any hassle, you can use a [pre-built pa
 
 The programs listed below are required to build the server, restart your computer after installing all the below tools!
 
-- [Visual Studio 2017 Community](https://visualstudio.microsoft.com/downloads/) (In the "Workloads" tab enable **Desktop development with C++**)
+- [Visual Studio 2017 Community](https://visualstudio.microsoft.com/downloads/) (In the "Workloads" tab enable **Desktop development with C++** and in "Individual components" enable "Windows Universal CRT SDK")
 
 - [CMake](https://cmake.org/download/)
 
