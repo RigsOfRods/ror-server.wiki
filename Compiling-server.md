@@ -12,15 +12,23 @@ If you just want to run a server without any hassle, you can use a [pre-built pa
 
 The programs listed below are required to build the server, restart your computer after installing all the below tools!
 
-- [Visual Studio 2017 Community](https://visualstudio.microsoft.com/downloads/) (In the "Workloads" tab enable **Desktop development with C++** and in "Individual components" enable "Windows Universal CRT SDK")
+- [Visual Studio 2022 Community](https://visualstudio.microsoft.com/downloads/) (In the "Workloads" tab enable **Desktop development with C++** and in "Individual components" enable "Windows Universal CRT SDK")
 
 - [CMake](https://cmake.org/download/)
 
+- [Conan](https://conan.io/downloads)
+
 - [Git](https://git-scm.com/) (Leave all options to their defaults)
+
+
+#### Adding the conan remote
+
+Open up a terminal and run the following command:
+`conan remote add ror-conan https://git.anotherfoxguy.com/api/packages/rorbot/conan`
 
 ### Getting the source
 
-Create a folder where you want the source to be ( I will be using `C:\Users\%username%\Documents\GitHub\ror-server`)
+Create a folder where you want the source to be (I will be using `C:\Users\%username%\Documents\GitHub\ror-server`)
 
 While in the folder, press `SHIFT + Right click -> Open command prompt window here`. 
 If you are running Windows 10, click `Open PowerShell window here`.
@@ -41,7 +49,12 @@ Open CMake, input the source and build paths:
 
 ![cmake1](https://docs.rigsofrods.org/images/cmake-1-server.png)
 
-Click `Configure` and set the generator to Visual Studio 2017:
+Click the *Add Entry* and add the following values:  
+Name: `CMAKE_PROJECT_TOP_LEVEL_INCLUDES`  
+Type: `filepath`  
+Value: `cmake/conan_provider.cmake`  
+
+Click `Configure` and set the generator to Visual Studio 2022:
 
 ![cmake2](https://docs.rigsofrods.org/images/cmake-2-server.png)
 
@@ -73,7 +86,7 @@ Wait for it to compile. Your build should be successful:
 
 ![vs4](https://docs.rigsofrods.org/images/VS-server-finish.png)
 
-Congratulations! You should now have a `rorserver.exe` inside of the `bin` directory:
+Congratulations! You should now have a `rorserver.exe` inside the `bin` directory:
 
 ![compiled-bin](https://docs.rigsofrods.org/images/server-compiled-bin.png)
 
@@ -83,19 +96,22 @@ You can now follow these steps on [running the server](https://docs.rigsofrods.o
 (requires a terminal and `sudo` access)
 
 #### Required tools
+
+- [Conan](https://conan.io/downloads)
+
 (Debian/Ubuntu)
 
-- `sudo apt-get install build-essential`
-- `sudo apt-get install nano`
-- `sudo apt-get install cmake`
-- `sudo apt-get install git`
+- `sudo apt-get install build-essential nano cmake git`
 
 (CentOS)
 
 - `sudo yum groupinstall 'Development Tools'`
-- `sudo yum install nano`
-- `sudo yum install cmake`
-- `sudo yum install git`
+- `sudo yum install nano cmake git`
+
+#### Adding the conan remote
+
+Open up a terminal and run the following command:
+`conan remote add ror-conan https://git.anotherfoxguy.com/api/packages/rorbot/conan`
 
 ### Getting the source
 
@@ -121,22 +137,15 @@ The folder should now be populated with the source.
 ### Running CMake
 
 ```
-cmake -DCMAKE_INSTALL_PREFIX:STRING=/usr \
--DRORSERVER_NO_STACKLOG:BOOL=ON \
--DRORSERVER_CRASHHANDLER:BOOL=OFF \
--DRORSERVER_GUI:BOOL=OFF \
--DRORSERVER_WITH_ANGELSCRIPT:BOOL=OFF \
--DRORSERVER_WITH_WEBSERVER:BOOL=OFF \
-.
+cmake . -Bbuild \
+  -DCMAKE_INSTALL_PREFIX:STRING=/usr \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=cmake/conan_provider.cmake
 ```
-
-**Note:** Do not forget the ending period! It is required to exit the CMake options.
-
-**(Optional)** Enable Angelscript support if you plan on using scripts.
 
 ### Compiling
 
-`make -j2`
+`make -j$(nproc)`
 
 Your build should be successful:
 
