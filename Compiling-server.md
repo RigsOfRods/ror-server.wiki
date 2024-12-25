@@ -37,7 +37,7 @@ Then run this command to download the source:
 
 `git clone https://github.com/RigsOfRods/ror-server.git .`
 
-![gitclone](https://docs.rigsofrods.org/images/powershell-server-gitclone.png)
+![gitclone](https://docs.rigsofrods.org/images/windows-rorserver-git-clone.png)
 
 The directory should now be populated with the source:
 
@@ -53,6 +53,8 @@ Click the *Add Entry* and add the following values:
 Name: `CMAKE_PROJECT_TOP_LEVEL_INCLUDES`  
 Type: `filepath`  
 Value: `cmake/conan_provider.cmake`  
+
+![cmake2.5](https://docs.rigsofrods.org/images/cmake-2.5-server.png)
 
 Click `Configure` and set the generator to Visual Studio 2022:
 
