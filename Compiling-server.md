@@ -105,10 +105,10 @@ You can now follow these steps on [running the server](https://docs.rigsofrods.o
 
 - `sudo apt-get install build-essential nano cmake git`
 
-(CentOS)
+(Fedora/CentOS/RPM)
 
-- `sudo yum groupinstall 'Development Tools'`
-- `sudo yum install nano cmake git`
+- `sudo dnf groupinstall "Development Tools"`
+- `sudo dnf install nano cmake git`
 
 #### Adding the conan remote
 
@@ -147,6 +147,7 @@ cmake . -Bbuild \
 
 ### Compiling
 
+`cd build`
 `make -j$(nproc)`
 
 Your build should be successful:
