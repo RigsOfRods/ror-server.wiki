@@ -142,13 +142,17 @@ The folder should now be populated with the source.
 cmake . -Bbuild \
   -DCMAKE_INSTALL_PREFIX:STRING=/usr \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=cmake/conan_provider.cmake
+  -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=cmake/conan_provider.cmake \
+  -DRORSERVER_WITH_ANGELSCRIPT:BOOL=ON \
+  -DRORSERVER_WITH_CURL:BOOL=ON
 ```
 
 ### Compiling
 
-`cd build`
-`make -j$(nproc)`
+```
+$ cd build
+$ make -j$(nproc)
+```
 
 Your build should be successful:
 
