@@ -46,6 +46,13 @@ This document describes server script API.
 * `FROM_MOTD`
 * `FROM_RULES`
 
+`curlStatusType` ~ Used by `curlStatus()` callback, see descriptions below for meaning of arguments.
+* `CURL_STATUS_INVALID` ~ Should never be reported.
+* `CURL_STATUS_START` ~ New CURL request started, n1/n2 both 0.
+* `CURL_STATUS_PROGRESS` ~ Download in progress, n1 = bytes downloaded, n2 = total bytes.
+* `CURL_STATUS_SUCCESS` ~ CURL request finished, n1 = CURL return code, n2 = HTTP result code, message = received payload.
+* `CURL_STATUS_FAILURE ~ CURL request finished, n1 = CURL return code, n2 = HTTP result code, message = CURL error string.
+
 # Classes
 
 `ServerScriptClass` ~ main interface with the server, available as global variable `server`, see above.
@@ -77,6 +84,7 @@ This document describes server script API.
     * 'playerAdded' ~ `void fn(int)`
     * 'playerDeleted' ~ `void fn(int, int)`
     * 'streamAdded' ~ `int fn(int, RoRnet::StreamRegister@)`
+    * 'curlStatus' ~ `curlStatus(curlStatusType, int, int, string, string)` ~ Provides progress and result info, see `server.curlRequestAsync()`
 * `void deleteCallback(const string &in, const string &in, ?&in)`
 * `void throwException(const string &in)` ~ Raises an error in the scripting engine, see [asIScriptContext::SetException()](https://www.angelcode.com/angelscript/sdk/docs/manual/classas_i_script_context.html#a6f0f071215e0f7effc0b765043f01275)
 * `string get_version()`
@@ -92,3 +100,4 @@ This document describes server script API.
 * `string get_ircServ()`
 * `string get_voipServ()`
 * `int rangeRandomInt(int, int)`
+* `void curlRequestAsync(string url, string displayname)` ~ Launches CURL on background, see callback 'curlStatus' and enum `curlStatusType`.
