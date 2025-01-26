@@ -107,7 +107,7 @@ You can now follow these steps on [running the server](https://docs.rigsofrods.o
 
 (Fedora/CentOS/RPM)
 
-- `sudo dnf groupinstall "Development Tools"`
+- `sudo dnf group install "Development Tools"`
 - `sudo dnf install nano cmake git`
 
 #### Adding the conan remote
